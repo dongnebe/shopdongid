@@ -45,11 +45,9 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Ẩn thanh cuộn ngang của danh mục */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Hiệu ứng thẻ giống hệt ảnh mẫu */
         .store-card {
             background: #FFFFFF;
             border: 1px solid #E5E7EB;
@@ -66,7 +64,6 @@
             transform: scale(0.985);
         }
 
-        /* Nút Xem pill nhỏ chuẩn ảnh mẫu */
         .btn-view-pill {
             background-color: #F9FAFB;
             border: 1px solid #E5E7EB;
@@ -79,7 +76,6 @@
             border-color: #D1D5DB;
         }
 
-        /* Hiệu ứng gợn sóng nhẹ cho nút chat nổi */
         @keyframes softPulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.04); }
@@ -92,13 +88,11 @@
 <body class="min-h-screen flex flex-col pb-24">
 
     <!-- =====================================================================
-         1. THANH HEADER GỌN GÀNG (STICKY LIGHT HEADER)
+         1. THANH HEADER GỌN GÀNG
     ====================================================================== -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
         <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 space-y-2.5">
-            <!-- Hàng 1: Logo + Đổi tiền tệ + Quản lý giá -->
             <div class="flex items-center justify-between gap-2">
-                <!-- Logo & Tên Shop -->
                 <div class="flex items-center gap-2 cursor-pointer" onclick="resetAllFilters()">
                     <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center text-white shadow-sm shrink-0">
                         <i class="fa-brands fa-apple text-lg"></i>
@@ -115,8 +109,17 @@
                     </div>
                 </div>
 
-                
-            <!-- Hàng 2: Thanh tìm kiếm nhanh -->
+                <!-- Nút copy nhanh SĐT Zalo trên Header cho khách TikTok -->
+                <button 
+                    onclick="copyString('0817961437', 'Đã copy Zalo: 0817961437')"
+                    class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
+                >
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Zalo: 0817961437</span>
+                </button>
+            </div>
+
+            <!-- Thanh tìm kiếm nhanh -->
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
                 <input 
@@ -134,19 +137,17 @@
                 </button>
             </div>
 
-            <!-- Hàng 3: Tab danh mục ngang cuộn mượt -->
-            <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <!-- Render bằng JS -->
-            </div>
+            <!-- Tab danh mục -->
+            <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
     </header>
 
     <!-- =====================================================================
-         2. NỘI DUNG CHÍNH (BỐ CỤC GIỐNG HỆT ẢNH MẪU)
+         2. NỘI DUNG CHÍNH
     ====================================================================== -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 pt-3.5 space-y-6">
 
-        <!-- KẾT QUẢ TÌM KIẾM / LỌC DANH MỤC (Chỉ hiện khi đang tìm kiếm hoặc chọn tab khác "Tất cả") -->
+        <!-- KẾT QUẢ TÌM KIẾM / LỌC DANH MỤC -->
         <section id="filteredSection" class="hidden space-y-3">
             <div class="flex items-center justify-between">
                 <h2 id="filteredSectionTitle" class="text-[17px] sm:text-lg font-bold text-gray-900">
@@ -157,11 +158,8 @@
                 </button>
             </div>
 
-            <div id="filteredGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
-                <!-- Cards -->
-            </div>
+            <div id="filteredGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
 
-            <!-- Trạng thái không tìm thấy -->
             <div id="emptyState" class="hidden bg-white border border-gray-200 rounded-2xl p-8 text-center space-y-2.5">
                 <div class="w-11 h-11 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto text-lg">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -176,17 +174,12 @@
             </div>
         </section>
 
-        <!-- CHẾ ĐỘ XEM MẶC ĐỊNH: 2 MỤC GIỐNG HỆT ẢNH MẪU -->
+        <!-- CHẾ ĐỘ XEM MẶC ĐỊNH -->
         <div id="defaultHomeSections" class="space-y-6">
-            
-            <!-- MỤC 1: HÀNG NỔI BẬT PHÍA TRÊN -->
             <section class="space-y-3">
-                <div id="hotGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
-                    <!-- Render các thẻ Nổi bật -->
-                </div>
+                <div id="hotGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
             </section>
 
-            <!-- MỤC 2: MỚI CẬP NHẬT + "Xem tất cả >" -->
             <section class="space-y-3">
                 <div class="flex items-center justify-between pt-1">
                     <h2 class="text-[18px] sm:text-[20px] font-bold tracking-tight text-gray-900">
@@ -201,14 +194,11 @@
                     </button>
                 </div>
 
-                <div id="recentGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
-                    <!-- Render các thẻ Mới cập nhật -->
-                </div>
+                <div id="recentGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
             </section>
-
         </div>
 
-        <!-- HƯỚNG DẪN & LƯU Ý NHANH (GỌN GÀNG CUỐI TRANG) -->
+        <!-- HƯỚNG DẪN & LƯU Ý NHANH -->
         <section class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-4 space-y-2 text-xs text-gray-600">
             <div class="flex items-center gap-1.5 font-bold text-gray-900 text-[13px]">
                 <i class="fa-solid fa-shield-halved text-ios-blue"></i>
@@ -223,18 +213,13 @@
     </main>
 
     <!-- =====================================================================
-         3. NÚT NỔI GÓC DƯỚI BÊN PHẢI GIỐNG HỆT ẢNH MẪU
+         3. NÚT NỔI GÓC DƯỚI BÊN PHẢI
     ====================================================================== -->
     <div class="fixed bottom-4 right-3.5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
-        <!-- Nút tròn hỗ trợ trực tuyến phía trên -->
-        
-
-        <!-- Nút pill xanh dương "Liên hệ" giống hệt ảnh mẫu -->
         <button 
             onclick="openContactSheet()"
             class="animate-soft-pulse bg-ios-messenger hover:bg-blue-600 text-white font-semibold text-sm pl-3.5 pr-4 py-2.5 rounded-full shadow-lg shadow-blue-500/35 flex items-center gap-2 relative active:scale-95 transition-all cursor-pointer"
         >
-            <!-- Chấm đỏ thông báo nhỏ góc trên phải -->
             <span class="absolute -top-0.5 right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white"></span>
             <span class="w-6 h-6 rounded-full bg-white text-ios-messenger flex items-center justify-center text-xs">
                 <i class="fa-solid fa-comment-dots"></i>
@@ -244,11 +229,10 @@
     </div>
 
     <!-- =====================================================================
-         4. MODAL CHI TIẾT SẢN PHẨM & CHỌN GÓI THUÊ (KHI BẤM VÀO CARD / ↗ XEM)
+         4. MODAL CHI TIẾT SẢN PHẨM
     ====================================================================== -->
     <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4">
         <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-200">
-            <!-- Header Modal -->
             <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-gray-100 flex items-center justify-between">
                 <span class="font-bold text-sm text-gray-900">Chi tiết gói thuê ID</span>
                 <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer">
@@ -256,14 +240,12 @@
                 </button>
             </div>
 
-            <div id="detailModalBody" class="p-4 sm:p-5 space-y-4">
-                <!-- Render bằng JS -->
-            </div>
+            <div id="detailModalBody" class="p-4 sm:p-5 space-y-4"></div>
         </div>
     </div>
 
     <!-- =====================================================================
-         5. MODAL LIÊN HỆ NHANH (ZALO / MESSENGER / TELEGRAM)
+         5. MODAL LIÊN HỆ NHANH (TỐI ƯU MỞ TRÊN TIKTOK)
     ====================================================================== -->
     <div id="contactModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4">
         <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl border border-gray-200">
@@ -277,125 +259,38 @@
                 </button>
             </div>
 
-            <div class="space-y-2.5">
-                <a id="linkZalo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center justify-between transition-colors">
-                    <span class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-comment-dots text-base"></i>
-                        <span>Nhắn qua Zalo Shop</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
-                </a>
-
-                <a id="linkMessenger" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-ios-messenger hover:bg-blue-600 text-white font-semibold text-sm flex items-center justify-between transition-colors">
-                    <span class="flex items-center gap-2.5">
-                        <i class="fa-brands fa-facebook-messenger text-base"></i>
-                        <span>Nhắn qua Messenger</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
-                </a>
-
-                <a id="linkTelegram" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm flex items-center justify-between transition-colors">
-                    <span class="flex items-center gap-2.5">
-                        <i class="fa-brands fa-telegram text-base"></i>
-                        <span>Nhắn qua Telegram</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         6. MODAL QUẢN LÝ BẢNG GIÁ (ADMIN CHO CHỦ SHOP)
-    ====================================================================== -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-[2px] p-3 sm:p-5">
-        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200">
-            <div class="sticky top-0 z-10 bg-white px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-ios-blue"></i>
-                    <h3 class="font-bold text-base text-gray-900">Quản Lý Menu Bảng Giá</h3>
+            <!-- Khung SĐT Zalo Copy trực tiếp (Chống chặn TikTok WebView) -->
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] text-blue-700 font-medium">Số điện thoại Zalo Shop:</div>
+                    <div class="text-base font-extrabold text-gray-900 tracking-wide">0817961437</div>
                 </div>
-                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
+                <button 
+                    onclick="copyString('0817961437', 'Đã copy SĐT Zalo: 0817961437')"
+                    class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
+                >
+                    Copy SĐT
                 </button>
             </div>
 
-            <div class="p-4 sm:p-5 space-y-5">
-                <!-- Form Thêm / Sửa -->
-                <form id="adminForm" onsubmit="handleSaveProduct(event)" class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 id="adminFormHeading" class="text-xs font-bold uppercase tracking-wider text-ios-blue">
-                            + Thêm Game / Ứng Dụng Mới
-                        </h4>
-                        <button type="button" id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs text-red-600 hover:underline cursor-pointer">
-                            Hủy chỉnh sửa
-                        </button>
-                    </div>
-                    <input type="hidden" id="editProductId" value="">
+            <div class="space-y-2.5">
+                <!-- Thẻ <a> trực tiếp thay vì window.open giúp iOS mở app Zalo mượt hơn -->
+                <a id="linkZaloApp" href="zalo://qr/p/0817961437" onclick="handleDirectZaloClick(event)" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center justify-between transition-colors">
+                    <span class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-comment-dots text-base"></i>
+                        <span>Mở App Zalo Ngay</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <label class="font-semibold text-gray-700 block mb-1">Tên Game / Ứng dụng *</label>
-                            <input type="text" id="inputTitle" required placeholder="VD: INSIDE của Playdead..." class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
-                        </div>
-                        <div>
-                            <label class="font-semibold text-gray-700 block mb-1">Hiển thị ở mục *</label>
-                            <select id="inputSection" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
-                                <option value="hot">Mục Nổi bật (Hàng đầu)</option>
-                                <option value="recent">Mục Mới cập nhật</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <label class="font-semibold text-gray-700 block mb-1">Giá thuê (VNĐ) *</label>
-                            <input type="number" id="inputPrice" required value="30000" step="1000" placeholder="VD: 80000" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
-                        </div>
-                        <div>
-                            <label class="font-semibold text-gray-700 block mb-1">Link ảnh thumbnail (Tùy chọn)</label>
-                            <input type="url" id="inputImage" placeholder="Để trống sẽ dùng ảnh minh họa tự động" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
-                        </div>
-                    </div>
-
-                    <div class="text-xs">
-                        <label class="font-semibold text-gray-700 block mb-1">Mô tả chi tiết game / ứng dụng</label>
-                        <textarea id="inputDescription" rows="2" placeholder="VD: Tài khoản bản quyền chính chủ App Store, đã mở khóa toàn bộ DLC..." class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue"></textarea>
-                    </div>
-
-                    <!-- Bật/Tắt nhãn HOT và nhãn Pre -->
-                    <div class="flex flex-wrap items-center gap-5 pt-1 text-xs">
-                        <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-gray-800">
-                            <input type="checkbox" id="inputIsHot" class="w-4 h-4 accent-red-500 rounded">
-                            <span>Gắn nhãn đỏ <span class="px-1.5 py-0.5 bg-red-500 text-white rounded text-[10px]">HOT</span> góc ảnh</span>
-                        </label>
-
-                        <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-gray-800">
-                            <input type="checkbox" id="inputIsPre" class="w-4 h-4 accent-amber-500 rounded">
-                            <span>Gắn huy hiệu tròn <span class="px-1.5 py-0.5 bg-amber-400 text-white rounded-full text-[10px]">Pre</span> cạnh giá</span>
-                        </label>
-                    </div>
-
-                    <div class="flex justify-end pt-1">
-                        <button type="submit" class="px-4 py-2 rounded-lg bg-ios-blue hover:bg-blue-600 text-white font-semibold text-xs shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-check mr-1"></i> Lưu thay đổi
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Danh sách quản lý hiện có -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-bold uppercase text-gray-600">Danh sách trên menu (<span id="adminTotalCount">0</span>)</h4>
-                        <button onclick="resetToDefaultData()" class="text-[11px] text-gray-500 hover:text-red-600 underline cursor-pointer">
-                            Khôi phục dữ liệu mẫu
-                        </button>
-                    </div>
-                    <div id="adminProductList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-                        <!-- Render via JS -->
-                    </div>
-                </div>
+                <a id="linkZaloWeb" href="https://zalo.me/0817961437" target="_top" class="w-full py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-xs flex items-center justify-between transition-colors">
+                    <span>Mở bằng trình duyệt ngoài (Safari)</span>
+                    <i class="fa-solid fa-compass text-xs text-gray-500"></i>
+                </a>
             </div>
+            <p class="text-[11px] text-gray-400 text-center">
+                Mẹo: Nếu TikTok chặn mở app, hãy bấm <strong>Copy SĐT</strong> rồi mở Zalo tìm kiếm.
+            </p>
         </div>
     </div>
 
@@ -411,11 +306,10 @@
          JAVASCRIPT LOGIC
     ====================================================================== -->
     <script>
-        // --- THÔNG TIN LIÊN HỆ CỦA SHOP ---
         const SHOP_INFO = {
+            zaloPhone: "0817961437",
             zaloLink: "https://zalo.me/0817961437",
-            messengerLink: "https://zalo.me/0817961437",
-            telegramLink: "https://zalo.me/0817961437"
+            zaloDeepLink: "zalo://conversation?phone=0817961437"
         };
 
         const STORAGE_KEY = "id_store_items_v4";
@@ -427,10 +321,7 @@
             "Ứng dụng Pre"
         ];
 
-        // --- DỮ LIỆU ĐẦY ĐỦ 42 GAME & ỨNG DỤNG TỪ BẢNG GIÁ CỦA BẠN ---
         const DEFAULT_PRODUCTS = [
-            // Hàng Nổi bật phía trên
-            
             {
                 id: 2,
                 title: "Garena",
@@ -475,7 +366,6 @@
                 price: 80000,
                 description: "Ứng dụng học từ vựng & ghi nhớ thông minh bằng Flashcards bản quyền chính chủ trên App Store. Đồng bộ AnkiWeb mượt mà."
             },
-            // Mục Mới cập nhật
             {
                 id: 6,
                 title: "Dead Cells",
@@ -818,7 +708,7 @@
                 description: "Game hành động thế giới mở Saints Row: The Third Remastered bản quyền trên App Store."
             },
             {
-                id: 39,
+                id: 48,
                 title: "Tabs Pocket Edition",
                 section: "recent",
                 isHot: false,
@@ -826,7 +716,7 @@
                 customImage: "https://taphoaid.net/assets/images/upload/IMG_3884.jpeg",
                 artStyle: "",
                 price: 40000,
-                description: "Game hành động thế giới mở Saints Row: The Third Remastered bản quyền trên App Store."
+                description: "Totally Accurate Battle Simulator Pocket Edition bản quyền chính chủ trên App Store."
             },
             {
                 id: 40,
@@ -883,7 +773,7 @@
                 price: 40000,
                 description: "Game hành động võ thuật Kungfu Sifu bản quyền chính chủ trên App Store."
             },
-             {
+            {
                 id: 45,
                 title: "Garena",
                 section: "recent",
@@ -918,7 +808,6 @@
             }
         ];
 
-        // --- TẢI & KIỂM TRA DỮ LIỆU AN TOÀN TỪ LOCALSTORAGE ---
         function loadInitialProducts() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -930,16 +819,10 @@
                 const isValid = Array.isArray(parsed) && parsed.length > 0 && parsed.every(
                     item => item && typeof item.title === "string" && typeof item.price === "number" && !Number.isNaN(item.price)
                 );
-                if (isValid) {
-                    return parsed;
-                }
-            } catch (e) {
-                console.warn("Dữ liệu lưu trữ không hợp lệ, đang khôi phục mặc định...");
-            }
-            const fallback = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+                if (isValid) return parsed;
             } catch (e) {}
+            const fallback = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback)); } catch (e) {}
             return fallback;
         }
 
@@ -949,126 +832,29 @@
             searchQuery: ""
         };
 
-        // --- RENDER THUMBNAIL ARTWORK SẮC NÉT GIỐNG ẢNH MẪU ---
         function renderProductThumbnail(item) {
             if (item.customImage && item.customImage.trim() !== "") {
                 return `<img src="${item.customImage}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x260/F3F4F6/111827?text=ID+App+Store'">`;
             }
-
-            switch (item.artStyle) {
-                case 'anki':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 flex items-center justify-between px-3 py-2 relative overflow-hidden">
-                            <div class="flex flex-col items-center justify-center w-3/5 z-10">
-                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-b from-slate-700 to-slate-900 shadow-md flex items-center justify-center border border-slate-600">
-                                    <i class="fa-solid fa-star text-2xl sm:text-3xl text-sky-400 drop-shadow"></i>
-                                </div>
-                                <span class="text-[9px] sm:text-[10px] font-extrabold text-gray-800 mt-1.5 tracking-tight text-center leading-none">AnkiMobile Flashcards</span>
-                            </div>
-                            <div class="w-2/5 h-[90%] bg-white rounded-lg shadow border border-gray-200 p-1.5 flex flex-col justify-between rotate-3">
-                                <div class="h-1.5 w-8 bg-blue-500 rounded"></div>
-                                <div class="flex-1 my-1 bg-sky-50 rounded flex items-center justify-center text-sky-600 text-xs">
-                                    <i class="fa-solid fa-layer-group"></i>
-                                </div>
-                                <div class="h-1.5 w-full bg-gray-200 rounded"></div>
-                            </div>
-                        </div>
-                    `;
-                case 'garena':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-br from-gray-100 via-red-50 to-gray-200 flex items-center justify-center gap-2.5 px-3 relative overflow-hidden">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-neutral-900 shadow-md flex items-center justify-center border border-neutral-700 z-10">
-                                <i class="fa-solid fa-fire-flame-curved text-2xl sm:text-3xl text-red-500"></i>
-                            </div>
-                            <div class="w-16 h-[88%] bg-gradient-to-b from-red-700 to-neutral-900 rounded-lg shadow-md border border-white/40 p-1.5 flex flex-col justify-between -rotate-6">
-                                <span class="text-[7px] text-white/80 font-bold uppercase">App Store</span>
-                                <div class="text-[9px] text-white font-extrabold leading-tight">Garena</div>
-                                <span class="px-1.5 py-0.5 bg-blue-500 text-white rounded-full text-[7px] font-bold text-center">Tải về</span>
-                            </div>
-                        </div>
-                    `;
-                case 'inside':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-b from-neutral-800 via-neutral-900 to-black flex items-center justify-center relative overflow-hidden">
-                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.14),transparent_60%)]"></div>
-                            <span class="font-extrabold tracking-[0.22em] text-red-600 text-lg sm:text-xl drop-shadow">INSIDE</span>
-                        </div>
-                    `;
-                case 'gtavc':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-tr from-cyan-400 via-teal-300 to-pink-400 flex items-center justify-between px-3 relative overflow-hidden">
-                            <div class="z-10 leading-none">
-                                <div class="font-black text-white text-xs sm:text-sm drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">grand<br>theft<br>auto</div>
-                                <div class="font-extrabold italic text-pink-600 text-[11px] sm:text-xs bg-white/85 px-1.5 py-0.5 rounded mt-1 shadow-sm">Vice City</div>
-                            </div>
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-pink-500/25 border border-white/50 flex items-center justify-center text-white text-2xl">
-                                <i class="fa-solid fa-martini-glass-citrus drop-shadow"></i>
-                            </div>
-                        </div>
-                    `;
-                case 'gtasa':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-br from-amber-500 via-orange-600 to-stone-900 flex items-center justify-between px-3 relative overflow-hidden">
-                            <div class="z-10 leading-none">
-                                <div class="font-black text-white text-xs sm:text-sm drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">grand<br>theft<br>auto</div>
-                                <div class="font-extrabold text-amber-200 text-[10px] sm:text-xs mt-1 drop-shadow">San Andreas</div>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-black/30 border border-amber-300/40 flex items-center justify-center text-amber-300 text-xl">
-                                <i class="fa-solid fa-car-side"></i>
-                            </div>
-                        </div>
-                    `;
-                case 'poppy':
-                    return `
-                        <div class="w-full h-full bg-white flex items-center justify-center p-2">
-                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-b from-red-950 via-neutral-900 to-black shadow-md border border-red-900/40 flex flex-col items-center justify-center relative">
-                                <i class="fa-solid fa-robot text-3xl sm:text-4xl text-red-400"></i>
-                                <span class="text-[8px] font-bold text-red-200 mt-1 tracking-wider uppercase">Playtime</span>
-                            </div>
-                        </div>
-                    `;
-                case 'minecraft':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-b from-sky-400 via-emerald-500 to-amber-800 flex flex-col items-center justify-center relative">
-                            <div class="w-12 h-12 rounded-xl bg-emerald-600 border-2 border-emerald-300 shadow flex items-center justify-center text-white text-2xl">
-                                <i class="fa-solid fa-cubes"></i>
-                            </div>
-                            <span class="mt-1.5 px-2 py-0.5 rounded bg-black/45 text-white text-[10px] font-extrabold tracking-wider">MINECRAFT</span>
-                        </div>
-                    `;
-                case 'shadowrocket':
-                    return `
-                        <div class="w-full h-full bg-gradient-to-br from-indigo-900 via-blue-800 to-sky-600 flex flex-col items-center justify-center relative">
-                            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/30 shadow flex items-center justify-center text-white text-2xl">
-                                <i class="fa-solid fa-rocket"></i>
-                            </div>
-                            <span class="mt-1.5 px-2 py-0.5 rounded bg-black/35 text-white text-[10px] font-extrabold tracking-wide">Shadowrocket</span>
-                        </div>
-                    `;
-                default:
-                    return `
-                        <div class="w-full h-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 flex flex-col items-center justify-center p-2">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white shadow flex items-center justify-center text-xl">
-                                <i class="fa-brands fa-apple"></i>
-                            </div>
-                            <span class="text-[10px] font-bold text-gray-700 mt-1.5">App Store ID</span>
-                        </div>
-                    `;
-            }
+            return `
+                <div class="w-full h-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 flex flex-col items-center justify-center p-2">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white shadow flex items-center justify-center text-xl">
+                        <i class="fa-brands fa-apple"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-gray-700 mt-1.5">App Store ID</span>
+                </div>
+            `;
         }
 
-        // --- FORMAT GIÁ TIỀN CỐ ĐỊNH VNĐ ---
         function formatMoney(vnd) {
             return Number(vnd || 0).toLocaleString("vi-VN") + "đ";
         }
 
-        // --- RENDER THẺ SẢN PHẨM CHUẨN ẢNH MẪU ---
         function createProductCardHTML(item) {
             const basePrice = Number(item.price || 0);
             return `
                 <article onclick="openDetailModal(${item.id})" class="store-card p-2.5 sm:p-3 flex flex-col justify-between cursor-pointer select-none">
                     <div>
-                        <!-- Thumbnail tỷ lệ 16:10 bo góc + nhãn HOT góc trên phải -->
                         <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 border border-gray-100">
                             ${renderProductThumbnail(item)}
                             ${item.isHot ? `
@@ -1078,13 +864,11 @@
                             ` : ''}
                         </div>
 
-                        <!-- Tên Game / Ứng dụng (giới hạn 2 dòng gọn gàng như ảnh mẫu) -->
                         <h3 class="mt-2.5 text-[13.5px] sm:text-[15px] font-semibold text-gray-900 leading-[1.35] line-clamp-2 min-h-[2.7em]">
                             ${item.title}
                         </h3>
                     </div>
 
-                    <!-- Hàng chân thẻ: Trái = [Pre] + Giá đậm | Phải = Nút [↗ Xem] -->
                     <div class="mt-3 pt-1 flex items-center justify-between gap-1.5">
                         <div class="flex items-center gap-1.5 min-w-0">
                             ${item.isPre ? `
@@ -1110,7 +894,6 @@
             `;
         }
 
-        // --- RENDER DANH MỤC & CÁC SECTION ---
         function renderCategoryTabs() {
             const container = document.getElementById("categoryTabs");
             container.innerHTML = CATEGORIES.map(cat => {
@@ -1195,7 +978,7 @@
             }
         }
 
-        // --- MODAL CHI TIẾT SẢN PHẨM (GỌN GÀNG, KHÔNG CHỌN GÓI NGÀY / CHUYỂN KHOẢN) ---
+        // --- MODAL CHI TIẾT SẢN PHẨM (TỐI ƯU VƯỢT CHẶN ZALO TRÊN TIKTOK) ---
         let activeProductId = null;
 
         function openDetailModal(productId) {
@@ -1217,11 +1000,10 @@
             if (!item) return;
 
             const itemPrice = Number(item.price || 0);
-            const orderText = `Chào shop, mình muốn thuê ID:\n- Tên: ${item.title}`;
+            const orderText = `Chào shop, mình muốn thuê ID:\n- Tên: ${item.title} (${formatMoney(itemPrice)})`;
             const badgeLabel = item.section === "hot" ? "Nổi bật" : "Mới cập nhật";
 
             document.getElementById("detailModalBody").innerHTML = `
-                <!-- Thông tin đầu thẻ -->
                 <div class="flex gap-3.5 items-start">
                     <div class="w-24 sm:w-28 aspect-[16/11] rounded-xl overflow-hidden border border-gray-200 shrink-0 relative">
                         ${renderProductThumbnail(item)}
@@ -1240,53 +1022,71 @@
                     </div>
                 </div>
 
-                <!-- Mô tả chi tiết -->
                 <div class="bg-gray-50 border border-gray-200/80 rounded-xl p-3.5 text-xs text-gray-700 leading-relaxed">
                     ${item.description || "Tài khoản bản quyền chính chủ App Store, hỗ trợ bảo hành suốt thời gian thuê."}
                 </div>
 
-                <!-- Cảnh báo an toàn App Store -->
+                <!-- Khung Zalo SĐT + Copy dự phòng cho trình duyệt TikTok -->
+                <div class="bg-blue-50/90 border border-blue-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="text-xs">
+                        <span class="text-blue-700 block font-medium">Zalo nhận đơn trực tiếp:</span>
+                        <strong class="text-sm text-gray-900 tracking-wide">${SHOP_INFO.zaloPhone}</strong>
+                    </div>
+                    <button 
+                        type="button"
+                        onclick="copyString('${SHOP_INFO.zaloPhone}', 'Đã copy SĐT Zalo: ${SHOP_INFO.zaloPhone}')"
+                        class="px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-700 hover:bg-blue-100 font-bold text-xs shrink-0 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-copy mr-1"></i>Copy SĐT
+                    </button>
+                </div>
+
                 <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-[11px] text-red-700 leading-relaxed">
                     <strong>Lưu ý quan trọng:</strong> Chỉ đăng nhập ID vào <strong>App Store</strong> mục <em>Đã mua</em>. Tuyệt đối <strong>không</strong> đăng nhập vào iCloud (Cài đặt).
                 </div>
 
-                <!-- Nút Gửi đơn -->
+                <!-- Nút thẻ <a> mở trực tiếp (tránh window.open bị TikTok chặn) -->
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button 
+                    <a 
                         id="btnOrderZalo"
-                        type="button"
-                        class="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                        href="${SHOP_INFO.zaloDeepLink}"
+                        class="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer text-center"
                     >
                         <i class="fa-solid fa-comment-dots"></i>
-                        <span>Thuê qua Zalo</span>
-                    </button>
+                        <span>Mở App Zalo</span>
+                    </a>
                     <button 
-                        id="btnOrderMessenger"
+                        id="btnCopyOrder"
                         type="button"
-                        class="py-3 px-4 rounded-xl bg-ios-messenger hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                        class="py-3 px-4 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                     >
-                        <i class="fa-brands fa-facebook-messenger"></i>
-                        <span>Messenger</span>
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Copy đơn thuê</span>
                     </button>
                 </div>
             `;
 
-            document.getElementById("btnOrderZalo").onclick = () => copyAndOpenChat(SHOP_INFO.zaloLink, orderText);
-            document.getElementById("btnOrderMessenger").onclick = () => copyAndOpenChat(SHOP_INFO.messengerLink, orderText);
+            document.getElementById("btnOrderZalo").onclick = function (e) {
+                copyString(orderText, "Đã copy đơn! Đang mở Zalo...");
+                // Thử mở app Zalo bằng deep link trực tiếp; nếu trình duyệt không hỗ trợ sẽ rơi về zalo.me
+                setTimeout(() => {
+                    window.location.href = SHOP_INFO.zaloLink;
+                }, 800);
+            };
+
+            document.getElementById("btnCopyOrder").onclick = function () {
+                copyString(orderText, "Đã copy nội dung đơn thuê!");
+            };
         }
 
-        function copyAndOpenChat(url, orderText) {
-            copyString(orderText, "Đã copy tin nhắn thuê! Đang mở chat...");
+        function handleDirectZaloClick(e) {
+            copyString(SHOP_INFO.zaloPhone, "Đã copy SĐT Zalo: " + SHOP_INFO.zaloPhone);
             setTimeout(() => {
-                window.open(url, "_blank");
-            }, 500);
+                window.location.href = SHOP_INFO.zaloLink;
+            }, 700);
         }
 
-        // --- MODAL LIÊN HỆ NỔI ---
         function openContactSheet() {
-            document.getElementById("linkZalo").href = SHOP_INFO.zaloLink;
-            document.getElementById("linkMessenger").href = SHOP_INFO.messengerLink;
-            document.getElementById("linkTelegram").href = SHOP_INFO.telegramLink;
             const modal = document.getElementById("contactModal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -1298,133 +1098,6 @@
             modal.classList.remove("flex");
         }
 
-        // --- QUẢN LÝ BẢNG GIÁ (ADMIN) ---
-        function openAdminModal() {
-            renderAdminList();
-            const modal = document.getElementById("adminModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeAdminModal() {
-            const modal = document.getElementById("adminModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function saveProductsStorage() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
-            renderAll();
-            renderAdminList();
-        }
-
-        function handleSaveProduct(e) {
-            e.preventDefault();
-            const editId = document.getElementById("editProductId").value;
-            const title = document.getElementById("inputTitle").value.trim();
-            const section = document.getElementById("inputSection").value;
-            const customImage = document.getElementById("inputImage").value.trim();
-            const price = parseInt(document.getElementById("inputPrice").value, 10) || 25000;
-            const descriptionInput = document.getElementById("inputDescription").value.trim();
-            const isHot = document.getElementById("inputIsHot").checked;
-            const isPre = document.getElementById("inputIsPre").checked;
-
-            const description = descriptionInput || `Tài khoản bản quyền ${title}. Đăng nhập App Store tải trực tiếp, hỗ trợ bảo hành suốt thời gian thuê.`;
-
-            if (editId) {
-                const idx = state.products.findIndex(p => p.id == editId);
-                if (idx !== -1) {
-                    state.products[idx] = {
-                        ...state.products[idx],
-                        title, section, customImage, isHot, isPre, price, description
-                    };
-                    showToast("Đã cập nhật sản phẩm!");
-                }
-            } else {
-                state.products.unshift({
-                    id: Date.now(),
-                    title,
-                    section,
-                    isHot,
-                    isPre,
-                    customImage,
-                    artStyle: "default",
-                    price,
-                    description
-                });
-                showToast("Đã thêm mới vào menu!");
-            }
-
-            resetAdminForm();
-            saveProductsStorage();
-        }
-
-        function editProductItem(id) {
-            const item = state.products.find(p => p.id === id);
-            if (!item) return;
-
-            document.getElementById("editProductId").value = item.id;
-            document.getElementById("inputTitle").value = item.title;
-            document.getElementById("inputSection").value = item.section;
-            document.getElementById("inputImage").value = item.customImage || "";
-            document.getElementById("inputPrice").value = Number(item.price || 25000);
-            document.getElementById("inputDescription").value = item.description || "";
-            document.getElementById("inputIsHot").checked = Boolean(item.isHot);
-            document.getElementById("inputIsPre").checked = Boolean(item.isPre);
-
-            document.getElementById("adminFormHeading").textContent = `Đang sửa: ${item.title}`;
-            document.getElementById("cancelEditBtn").classList.remove("hidden");
-        }
-
-        function resetAdminForm() {
-            document.getElementById("adminForm").reset();
-            document.getElementById("editProductId").value = "";
-            document.getElementById("adminFormHeading").textContent = "+ Thêm Game / Ứng Dụng Mới";
-            document.getElementById("cancelEditBtn").classList.add("hidden");
-        }
-
-        function deleteProductItem(id) {
-            state.products = state.products.filter(p => p.id !== id);
-            saveProductsStorage();
-            showToast("Đã xóa khỏi menu");
-        }
-
-        function resetToDefaultData() {
-            state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-            saveProductsStorage();
-            showToast("Đã khôi phục dữ liệu mẫu");
-        }
-
-        function renderAdminList() {
-            document.getElementById("adminTotalCount").textContent = state.products.length;
-            const list = document.getElementById("adminProductList");
-            list.innerHTML = state.products.map(p => {
-                const displayPrice = Number(p.price || 0);
-                return `
-                <div class="flex items-center justify-between gap-2 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl text-xs">
-                    <div class="min-w-0 flex-1">
-                        <div class="font-semibold text-gray-900 truncate flex items-center gap-1.5">
-                            <span>${p.title}</span>
-                            ${p.isHot ? `<span class="px-1.5 py-0.2 bg-red-500 text-white text-[9px] font-bold rounded">HOT</span>` : ''}
-                            ${p.isPre ? `<span class="px-1.5 py-0.2 bg-amber-400 text-white text-[9px] font-bold rounded-full">Pre</span>` : ''}
-                        </div>
-                        <div class="text-[11px] text-gray-500">
-                            Giá thuê: <strong>${displayPrice.toLocaleString("vi-VN")}đ</strong> • Mục: ${p.section === 'hot' ? 'Nổi bật' : 'Mới cập nhật'}
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="editProductItem(${p.id})" class="px-2.5 py-1 rounded-lg bg-white border border-gray-300 hover:border-ios-blue text-gray-700 font-semibold cursor-pointer">
-                            Sửa
-                        </button>
-                        <button onclick="deleteProductItem(${p.id})" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold cursor-pointer">
-                            Xóa
-                        </button>
-                    </div>
-                </div>
-            `}).join("");
-        }
-
-        // --- TIỆN ÍCH COPY & TOAST ---
         function copyString(text, message) {
             const el = document.createElement("textarea");
             el.value = text;
@@ -1449,10 +1122,9 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.add("translate-y-10", "opacity-0");
-            }, 2200);
+            }, 2400);
         }
 
-        // --- KHỞI CHẠY ---
         window.onload = function () {
             renderAll();
             const searchInput = document.getElementById("searchInput");
