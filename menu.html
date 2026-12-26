@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DONG ID Store - Bảng Giá Thuê ID App Store & Game Bản Quyền</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        ios: {
+                            bg: '#F8F9FA',
+                            card: '#FFFFFF',
+                            border: '#E5E7EB',
+                            blue: '#007AFF',
+                            messenger: '#0084FF',
+                            hot: '#EF4444',
+                            pre: '#F59E0B',
+                            text: '#111827',
+                            sub: '#6B7280'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #111827;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ẩn thanh cuộn ngang của danh mục */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Hiệu ứng thẻ giống hệt ảnh mẫu */
+        .store-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .store-card:hover {
+            transform: translateY(-2px);
+            border-color: #D1D5DB;
+            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.07);
+        }
+        .store-card:active {
+            transform: scale(0.985);
+        }
+
+        /* Nút Xem pill nhỏ chuẩn ảnh mẫu */
+        .btn-view-pill {
+            background-color: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            color: #111827;
+            transition: all 0.15s ease;
+        }
+        .store-card:hover .btn-view-pill {
+            background-color: #F3F4F6;
+            border-color: #D1D5DB;
+        }
+
+        /* Hiệu ứng gợn sóng nhẹ cho nút chat nổi */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+    <!-- =====================================================================
+         1. THANH HEADER GỌN GÀNG (STICKY LIGHT HEADER)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 space-y-2.5">
+            <!-- Hàng 1: Logo + Đổi tiền tệ + Quản lý giá -->
+            <div class="flex items-center justify-between gap-2">
+                <!-- Logo & Tên Shop -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="resetAllFilters()">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-400 flex items-center justify-center text-white shadow-sm shrink-0">
+                        <i class="fa-brands fa-apple text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-extrabold text-[15px] sm:text-base tracking-tight text-gray-900">
+                                DONG ID STORE
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 text-[10px] font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Online
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                
+            <!-- Hàng 2: Thanh tìm kiếm nhanh -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Tìm kiếm game, ứng dụng (VD: GTA, INSIDE, Anki, Poppy...)" 
+                    class="w-full bg-gray-100/90 hover:bg-gray-100 focus:bg-white border border-transparent focus:border-ios-blue rounded-xl py-2 pl-8 pr-8 text-[13px] text-gray-900 placeholder-gray-400 outline-none transition-all"
+                >
+                <button 
+                    id="clearSearchBtn" 
+                    onclick="clearSearch()" 
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gray-300 text-gray-700 hover:bg-gray-400 flex items-center justify-center text-[10px] cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Hàng 3: Tab danh mục ngang cuộn mượt -->
+            <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Render bằng JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. NỘI DUNG CHÍNH (BỐ CỤC GIỐNG HỆT ẢNH MẪU)
+    ====================================================================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 pt-3.5 space-y-6">
+
+        <!-- KẾT QUẢ TÌM KIẾM / LỌC DANH MỤC (Chỉ hiện khi đang tìm kiếm hoặc chọn tab khác "Tất cả") -->
+        <section id="filteredSection" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 id="filteredSectionTitle" class="text-[17px] sm:text-lg font-bold text-gray-900">
+                    Kết quả tìm kiếm
+                </h2>
+                <button onclick="resetAllFilters()" class="text-xs font-medium text-ios-blue hover:underline cursor-pointer">
+                    Quay lại trang chủ
+                </button>
+            </div>
+
+            <div id="filteredGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
+                <!-- Cards -->
+            </div>
+
+            <!-- Trạng thái không tìm thấy -->
+            <div id="emptyState" class="hidden bg-white border border-gray-200 rounded-2xl p-8 text-center space-y-2.5">
+                <div class="w-11 h-11 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto text-lg">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="font-semibold text-sm text-gray-900">Không tìm thấy game/ứng dụng phù hợp</h3>
+                <p class="text-xs text-gray-500 max-w-xs mx-auto">
+                    Bấm nút "Liên hệ" góc dưới bên phải để nhắn trực tiếp cho shop tìm ID giúp bạn nhé!
+                </p>
+                <button onclick="resetAllFilters()" class="mt-1 px-4 py-1.5 rounded-lg bg-ios-blue text-white text-xs font-semibold cursor-pointer">
+                    Xem tất cả menu
+                </button>
+            </div>
+        </section>
+
+        <!-- CHẾ ĐỘ XEM MẶC ĐỊNH: 2 MỤC GIỐNG HỆT ẢNH MẪU -->
+        <div id="defaultHomeSections" class="space-y-6">
+            
+            <!-- MỤC 1: HÀNG NỔI BẬT PHÍA TRÊN -->
+            <section class="space-y-3">
+                <div id="hotGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
+                    <!-- Render các thẻ Nổi bật -->
+                </div>
+            </section>
+
+            <!-- MỤC 2: MỚI CẬP NHẬT + "Xem tất cả >" -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between pt-1">
+                    <h2 class="text-[18px] sm:text-[20px] font-bold tracking-tight text-gray-900">
+                        Mới cập nhật
+                    </h2>
+                    <button 
+                        onclick="selectCategory('Mới cập nhật')" 
+                        class="text-[13px] sm:text-sm font-medium text-ios-blue hover:opacity-80 flex items-center gap-1 cursor-pointer"
+                    >
+                        <span>Xem tất cả</span>
+                        <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                    </button>
+                </div>
+
+                <div id="recentGrid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
+                    <!-- Render các thẻ Mới cập nhật -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- HƯỚNG DẪN & LƯU Ý NHANH (GỌN GÀNG CUỐI TRANG) -->
+        <section class="bg-white border border-gray-200 rounded-2xl p-3.5 sm:p-4 space-y-2 text-xs text-gray-600">
+            <div class="flex items-center gap-1.5 font-bold text-gray-900 text-[13px]">
+                <i class="fa-solid fa-shield-halved text-ios-blue"></i>
+                <span>Quy định an toàn khi thuê ID Apple</span>
+            </div>
+            <p class="leading-relaxed">
+                • <strong class="text-red-600">Không đăng nhập iCloud (Cài đặt)</strong> — Chỉ đăng nhập vào <strong>App Store</strong> mục <em>Ứng dụng</em> để tải game/ứng dụng.<br>
+                • Tải xong vui lòng đăng xuất khỏi App Store để nhường slot cho khách khác. Game vẫn chơi bình thường trên máy.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         3. NÚT NỔI GÓC DƯỚI BÊN PHẢI GIỐNG HỆT ẢNH MẪU
+    ====================================================================== -->
+    <div class="fixed bottom-4 right-3.5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
+        <!-- Nút tròn hỗ trợ trực tuyến phía trên -->
+        
+
+        <!-- Nút pill xanh dương "Liên hệ" giống hệt ảnh mẫu -->
+        <button 
+            onclick="openContactSheet()"
+            class="animate-soft-pulse bg-ios-messenger hover:bg-blue-600 text-white font-semibold text-sm pl-3.5 pr-4 py-2.5 rounded-full shadow-lg shadow-blue-500/35 flex items-center gap-2 relative active:scale-95 transition-all cursor-pointer"
+        >
+            <!-- Chấm đỏ thông báo nhỏ góc trên phải -->
+            <span class="absolute -top-0.5 right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white"></span>
+            <span class="w-6 h-6 rounded-full bg-white text-ios-messenger flex items-center justify-center text-xs">
+                <i class="fa-solid fa-comment-dots"></i>
+            </span>
+            <span>Liên hệ</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         4. MODAL CHI TIẾT SẢN PHẨM & CHỌN GÓI THUÊ (KHI BẤM VÀO CARD / ↗ XEM)
+    ====================================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-200">
+            <!-- Header Modal -->
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                <span class="font-bold text-sm text-gray-900">Chi tiết gói thuê ID</span>
+                <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="detailModalBody" class="p-4 sm:p-5 space-y-4">
+                <!-- Render bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         5. MODAL LIÊN HỆ NHANH (ZALO / MESSENGER / TELEGRAM)
+    ====================================================================== -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-[2px] p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl border border-gray-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-base text-gray-900">Liên hệ hỗ trợ 24/7</h3>
+                    <p class="text-xs text-gray-500">Phản hồi & giao ID trong 1 - 3 phút</p>
+                </div>
+                <button onclick="closeContactSheet()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <a id="linkZalo" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center justify-between transition-colors">
+                    <span class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-comment-dots text-base"></i>
+                        <span>Nhắn qua Zalo Shop</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
+
+                <a id="linkMessenger" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-ios-messenger hover:bg-blue-600 text-white font-semibold text-sm flex items-center justify-between transition-colors">
+                    <span class="flex items-center gap-2.5">
+                        <i class="fa-brands fa-facebook-messenger text-base"></i>
+                        <span>Nhắn qua Messenger</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
+
+                <a id="linkTelegram" href="#" target="_blank" class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-sm flex items-center justify-between transition-colors">
+                    <span class="flex items-center gap-2.5">
+                        <i class="fa-brands fa-telegram text-base"></i>
+                        <span>Nhắn qua Telegram</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. MODAL QUẢN LÝ BẢNG GIÁ (ADMIN CHO CHỦ SHOP)
+    ====================================================================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-[2px] p-3 sm:p-5">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200">
+            <div class="sticky top-0 z-10 bg-white px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-ios-blue"></i>
+                    <h3 class="font-bold text-base text-gray-900">Quản Lý Menu Bảng Giá</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-5">
+                <!-- Form Thêm / Sửa -->
+                <form id="adminForm" onsubmit="handleSaveProduct(event)" class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 id="adminFormHeading" class="text-xs font-bold uppercase tracking-wider text-ios-blue">
+                            + Thêm Game / Ứng Dụng Mới
+                        </h4>
+                        <button type="button" id="cancelEditBtn" onclick="resetAdminForm()" class="hidden text-xs text-red-600 hover:underline cursor-pointer">
+                            Hủy chỉnh sửa
+                        </button>
+                    </div>
+                    <input type="hidden" id="editProductId" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="font-semibold text-gray-700 block mb-1">Tên Game / Ứng dụng *</label>
+                            <input type="text" id="inputTitle" required placeholder="VD: INSIDE của Playdead..." class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
+                        </div>
+                        <div>
+                            <label class="font-semibold text-gray-700 block mb-1">Hiển thị ở mục *</label>
+                            <select id="inputSection" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
+                                <option value="hot">Mục Nổi bật (Hàng đầu)</option>
+                                <option value="recent">Mục Mới cập nhật</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="font-semibold text-gray-700 block mb-1">Giá thuê (VNĐ) *</label>
+                            <input type="number" id="inputPrice" required value="30000" step="1000" placeholder="VD: 80000" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
+                        </div>
+                        <div>
+                            <label class="font-semibold text-gray-700 block mb-1">Link ảnh thumbnail (Tùy chọn)</label>
+                            <input type="url" id="inputImage" placeholder="Để trống sẽ dùng ảnh minh họa tự động" class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue">
+                        </div>
+                    </div>
+
+                    <div class="text-xs">
+                        <label class="font-semibold text-gray-700 block mb-1">Mô tả chi tiết game / ứng dụng</label>
+                        <textarea id="inputDescription" rows="2" placeholder="VD: Tài khoản bản quyền chính chủ App Store, đã mở khóa toàn bộ DLC..." class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:border-ios-blue"></textarea>
+                    </div>
+
+                    <!-- Bật/Tắt nhãn HOT và nhãn Pre -->
+                    <div class="flex flex-wrap items-center gap-5 pt-1 text-xs">
+                        <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-gray-800">
+                            <input type="checkbox" id="inputIsHot" class="w-4 h-4 accent-red-500 rounded">
+                            <span>Gắn nhãn đỏ <span class="px-1.5 py-0.5 bg-red-500 text-white rounded text-[10px]">HOT</span> góc ảnh</span>
+                        </label>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-gray-800">
+                            <input type="checkbox" id="inputIsPre" class="w-4 h-4 accent-amber-500 rounded">
+                            <span>Gắn huy hiệu tròn <span class="px-1.5 py-0.5 bg-amber-400 text-white rounded-full text-[10px]">Pre</span> cạnh giá</span>
+                        </label>
+                    </div>
+
+                    <div class="flex justify-end pt-1">
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-ios-blue hover:bg-blue-600 text-white font-semibold text-xs shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-check mr-1"></i> Lưu thay đổi
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Danh sách quản lý hiện có -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase text-gray-600">Danh sách trên menu (<span id="adminTotalCount">0</span>)</h4>
+                        <button onclick="resetToDefaultData()" class="text-[11px] text-gray-500 hover:text-red-600 underline cursor-pointer">
+                            Khôi phục dữ liệu mẫu
+                        </button>
+                    </div>
+                    <div id="adminProductList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Render via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 translate-y-10 opacity-0 pointer-events-none transition-all duration-200">
+        <div class="bg-gray-900/95 text-white px-4 py-2 rounded-full shadow-lg text-xs font-medium flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastText">Đã sao chép!</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC
+    ====================================================================== -->
+    <script>
+        // --- THÔNG TIN LIÊN HỆ CỦA SHOP ---
+        const SHOP_INFO = {
+            zaloLink: "https://zalo.me/0817961437",
+            messengerLink: "https://zalo.me/0817961437",
+            telegramLink: "https://zalo.me/0817961437"
+        };
+
+        const STORAGE_KEY = "id_store_items_v4";
+
+        const CATEGORIES = [
+            "Tất cả",
+            "Nổi bật HOT",
+            "Mới cập nhật",
+            "Ứng dụng Pre"
+        ];
+
+        // --- DỮ LIỆU ĐẦY ĐỦ 42 GAME & ỨNG DỤNG TỪ BẢNG GIÁ CỦA BẠN ---
+        const DEFAULT_PRODUCTS = [
+            // Hàng Nổi bật phía trên
+            
+            {
+                id: 2,
+                title: "Garena",
+                section: "hot",
+                isHot: true,
+                isPre: true,
+                customImage: "https://cdn.tgdd.vn/2021/09/campaign/garena-la-gi-640x360.png",
+                artStyle: "garena",
+                price: 30000,
+                description: "ĐỔI AVT LIÊN QUÂN"
+            },
+            {
+                id: 3,
+                title: "Shadowrocket",
+                section: "hot",
+                isHot: true,
+                isPre: true,
+                customImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRyJ5YbdBdwASA_C6D1Hmt-nLnkDh63j3MORsWXjeywQ&s",
+                artStyle: "shadowrocket",
+                price: 25000,
+                description: "Ứng dụng quản lý proxy & mạng chuyên dụng bản quyền chính chủ trên App Store, hỗ trợ đầy đủ giao thức."
+            },
+            {
+                id: 4,
+                title: "Minecraft",
+                section: "hot",
+                isHot: true,
+                isPre: false,
+                customImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4oVG5GDBAqKYFoE82VPwn27BWd7cMNTMO9jBRr3Es6w&s=10",
+                artStyle: "minecraft",
+                price: 20000,
+                description: "Minecraft Bedrock Edition bản quyền chính chủ trên App Store, đăng nhập Xbox Live chơi online cùng bạn bè."
+            },
+            {
+                id: 5,
+                title: "AnkiMobile Flashcards",
+                section: "hot",
+                isHot: true,
+                isPre: true,
+                customImage: "https://cdn-1.webcatalog.io/catalog/ankiweb/ankiweb-social-preview.png?v=1714773222378",
+                artStyle: "anki",
+                price: 80000,
+                description: "Ứng dụng học từ vựng & ghi nhớ thông minh bằng Flashcards bản quyền chính chủ trên App Store. Đồng bộ AnkiWeb mượt mà."
+            },
+            // Mục Mới cập nhật
+            {
+                id: 6,
+                title: "Dead Cells",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4874_1785694314.jpeg",
+                artStyle: "deadcells",
+                price: 40000,
+                description: "Tựa game hành động roguelike chặt chém đỉnh cao Dead Cells bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 7,
+                title: "stardew valley",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4873_1785693972.jpeg",
+                artStyle: "stardew",
+                price: 40000,
+                description: "Game nông trại nhập vai Stardew Valley bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 8,
+                title: "Bộ 3 GTA :Gta City,Gta 3, Gta San (bản thường)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-6676_1788539104.jpeg",
+                artStyle: "gtatrilogy",
+                price: 60000,
+                description: "Combo 3 tựa game huyền thoại: Grand Theft Auto Vice City, GTA III và GTA San Andreas bản quyền App Store."
+            },
+            {
+                id: 9,
+                title: "Don't Starve Together",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4872_1785693215.jpeg",
+                artStyle: "dontstarve",
+                price: 40000,
+                description: "Game sinh tồn thế giới mở phong cách vẽ tay độc đáo Don't Starve bản quyền trên App Store."
+            },
+            {
+                id: 10,
+                title: "Red Dead Redemtion",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/IMG_3908.jpeg",
+                artStyle: "rdr",
+                price: 100000,
+                description: "Siêu phẩm cao bồi miền viễn Tây Red Dead Redemption bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 11,
+                title: "GTA : San Andreas - Tận Cùng (new)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/IMG_3910.jpeg",
+                artStyle: "gtasa",
+                price: 60000,
+                description: "Grand Theft Auto: San Andreas – The Definitive Edition phiên bản đồ họa mới nhất trên App Store."
+            },
+            {
+                id: 12,
+                title: "Terraria",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/IMG_3835.png",
+                artStyle: "terraria",
+                price: 40000,
+                description: "Game phiêu lưu sinh tồn chế tạo thế giới 2D Terraria bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 13,
+                title: "Tomb Raider",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-5007_1785833696.jpeg",
+                artStyle: "tombraider",
+                price: 55000,
+                description: "Siêu phẩm phiêu lưu hành động nhập vai Lara Croft: Tomb Raider bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 14,
+                title: "Subnautica: Below Zero",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4887_1785699717.jpeg",
+                artStyle: "subnautica",
+                price: 50000,
+                description: "Game sinh tồn khám phá đại dương băng giá Subnautica: Below Zero bản quyền App Store."
+            },
+            {
+                id: 15,
+                title: "NARUTO: Ultimate Ninja STORM",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4886_1785699501.jpeg",
+                artStyle: "naruto",
+                price: 40000,
+                description: "Game đối kháng hành động 3D NARUTO: Ultimate Ninja STORM bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 16,
+                title: "FL Studio Mobile",
+                section: "recent",
+                isHot: false,
+                isPre: true,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4885_1785699177.png",
+                artStyle: "flstudio",
+                price: 50000,
+                description: "Ứng dụng làm nhạc, phối khí chuyên nghiệp FL Studio Mobile bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 17,
+                title: "Geometry Dash",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-6401_1788085864.jpeg",
+                artStyle: "geometry",
+                price: 30000,
+                description: "Game vượt chướng ngại vật theo nhịp điệu âm nhạc Geometry Dash bản quyền trên App Store."
+            },
+            {
+                id: 18,
+                title: "Shadow Fight 2 Special Edition",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4880_1785697472.webp",
+                artStyle: "shadowfight",
+                price: 40000,
+                description: "Phiên bản đặc biệt không quảng cáo, mở khóa cốt truyện Sensei của Shadow Fight 2 trên App Store."
+            },
+            {
+                id: 19,
+                title: "The Past Within",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4879_1785697156.jpeg",
+                artStyle: "pastwithin",
+                price: 30000,
+                description: "Game giải đố co-op 2 người chơi xuyên thời gian của nhà phát triển Rusty Lake bản quyền App Store."
+            },
+            {
+                id: 20,
+                title: "Little Nightmares",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-4876_1785695204.jpeg",
+                artStyle: "nightmares",
+                price: 40000,
+                description: "Game phiêu lưu giải đố kinh dị Little Nightmares bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 21,
+                title: "Planet of Lana (game giải đố)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-7155_1789305686.png",
+                artStyle: "lana",
+                price: 50000,
+                description: "Game phiêu lưu giải đố đồ họa điện ảnh tuyệt đẹp Planet of Lana bản quyền trên App Store."
+            },
+            {
+                id: 22,
+                title: "Servant of the Lake",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-7142_1789304949.png",
+                artStyle: "rustylake",
+                price: 40000,
+                description: "Tựa game giải đố bí ẩn thuộc vũ trụ Rusty Lake bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 23,
+                title: "Age of History 3",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-7025_1789068043.jpeg",
+                artStyle: "aoh3",
+                price: 40000,
+                description: "Game chiến thuật đại cục quản lý quốc gia qua các thời kỳ lịch sử Age of History 3."
+            },
+            {
+                id: 24,
+                title: "Human Anatomy Atlas 2027.",
+                section: "recent",
+                isHot: false,
+                isPre: true,
+                customImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Sm5Kji1bbdSA9E4JzSmoQr-ELXJCyNVDVKfPT1VnJQ&s=10",
+                artStyle: "anatomy",
+                price: 100000,
+                description: "Ứng dụng mô phỏng giải phẫu cơ thể người 3D chuyên sâu dành cho sinh viên Y khoa & bác sĩ."
+            },
+            {
+                id: 25,
+                title: "Balatro",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-6161_1787682038.jpeg",
+                artStyle: "balatro",
+                price: 40000,
+                description: "Game thẻ bài chiến thuật roguelike gây nghiện đạt giải Game Indie xuất sắc nhất năm."
+            },
+            {
+                id: 26,
+                title: "Farming Simulator 23",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-0111_1787681881.jpeg",
+                artStyle: "fs23",
+                price: 30000,
+                description: "Game mô phỏng lái máy cày, quản lý trang trại hiện đại Farming Simulator 23 Mobile."
+            },
+            {
+                id: 27,
+                title: "Procreate (Ipad)",
+                section: "recent",
+                isHot: false,
+                isPre: true,
+                customImage: "https://miro.medium.com/v2/resize:fit:1400/0*ztN0w0AuB4xrZHF3.png",
+                artStyle: "procreate",
+                price: 55000,
+                description: "Ứng dụng vẽ tranh minh họa và thiết kế đồ họa số 1 dành riêng cho iPad bản quyền App Store."
+            },
+            {
+                id: 28,
+                title: "Human : Fall Flat",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-5009_1785834725.jpeg",
+                artStyle: "humanfall",
+                price: 35000,
+                description: "Game giải đố vật lý hài hước chơi cùng bạn bè Human: Fall Flat bản quyền App Store."
+            },
+            {
+                id: 29,
+                title: "Combo 17 Seri : Papa's To Go! (Giá rẻ, Như ảnh)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-0688_1796457224.png",
+                artStyle: "papascombo",
+                price: 100000,
+                description: "Trọn bộ 17 phần game quản lý tiệm ăn Papa's To Go! đầy đủ các món bản quyền trên App Store."
+            },
+            {
+                id: 30,
+                title: "Bloons TD 6",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-0590_1796287500.png",
+                artStyle: "bloons",
+                price: 35000,
+                description: "Game thủ thành chiến thuật khỉ bắn bóng bay Bloons TD 6 bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 31,
+                title: "Getting over it",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-7636_1790735819.png",
+                artStyle: "gettingoverit",
+                price: 35000,
+                description: "Game leo núi bằng búa thử thách độ kiên nhẫn Getting Over It with Bennett Foddy bản quyền."
+            },
+            {
+                id: 32,
+                title: "Kingdom Rush 6: Genesis TD",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-7877_1790678784.png",
+                artStyle: "kingdomrush",
+                price: 40000,
+                description: "Phần mới nhất của dòng game thủ thành huyền thoại Kingdom Rush bản quyền trên App Store."
+            },
+            {
+                id: 36,
+                title: "MuseDash,Don't Starve: Pocket Edition, Papa's Freezeria To Go! (như ảnh)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/415a6373-ee62-49ef-987a-d04670f19d36_1789497757.jpeg",
+                artStyle: "musedash",
+                price: 40000,
+                description: "ID tổng hợp 3 game: Muse Dash, Don't Starve: Pocket Edition và Papa's Freezeria To Go!."
+            },
+            {
+                id: 37,
+                title: "GTA : Grand Theft Auto: San Andreas (cũ)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-0370_1795854268.jpg",
+                artStyle: "gtasa",
+                price: 40000,
+                description: "Phiên bản GTA San Andreas cổ điển nhẹ máy, chạy mượt trên mọi dòng iPhone/iPad."
+            },
+            {
+                id: 38,
+                title: "Poppy Playtime Chapter 5",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-9529_1794029239.png",
+                artStyle: "poppy",
+                price: 40000,
+                description: "Game kinh dị sinh tồn giải đố nhà máy đồ chơi Poppy Playtime bản quyền chính chủ App Store."
+            },
+            {
+                id: 39,
+                title: "Saints Row: The Third",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-9268_1793517499.png",
+                artStyle: "saintsrow",
+                price: 65000,
+                description: "Game hành động thế giới mở Saints Row: The Third Remastered bản quyền trên App Store."
+            },
+            {
+                id: 39,
+                title: "Tabs Pocket Edition",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/IMG_3884.jpeg",
+                artStyle: "",
+                price: 40000,
+                description: "Game hành động thế giới mở Saints Row: The Third Remastered bản quyền trên App Store."
+            },
+            {
+                id: 40,
+                title: "Gunfire Reborn",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-8848_1792823123.png",
+                artStyle: "gunfire",
+                price: 40000,
+                description: "Game bắn súng góc nhìn thứ nhất kết hợp nhập vai roguelike Gunfire Reborn bản quyền."
+            },
+            {
+                id: 41,
+                title: "Procreate Pocket (iphone)",
+                section: "recent",
+                isHot: false,
+                isPre: true,
+                customImage: "https://taphoaid.net/assets/images/upload/img-8806_1792822652.png",
+                artStyle: "procreate",
+                price: 35000,
+                description: "Ứng dụng vẽ tranh và thiết kế đồ họa chuyên nghiệp Procreate Pocket dành cho iPhone."
+            },
+            {
+                id: 42,
+                title: "Gambonanza",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-8702_1792539659.png",
+                artStyle: "gambonanza",
+                price: 40000,
+                description: "Game cờ vua chiến thuật roguelike theo lượt Gambonanza bản quyền chính chủ trên App Store."
+            },
+            {
+                id: 43,
+                title: "Farming Simulator 26 Mobile",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-8701_1792539339.png",
+                artStyle: "fs26",
+                price: 35000,
+                description: "Phiên bản mô phỏng nông trại thế hệ mới Farming Simulator Mobile bản quyền App Store."
+            },
+            {
+                id: 44,
+                title: "Sifu (new)",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://taphoaid.net/assets/images/upload/img-8396_1791795193.jpg",
+                artStyle: "sifu",
+                price: 40000,
+                description: "Game hành động võ thuật Kungfu Sifu bản quyền chính chủ trên App Store."
+            },
+             {
+                id: 45,
+                title: "Garena",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://cdn.tgdd.vn/2021/09/campaign/garena-la-gi-640x360.png",
+                artStyle: "garena",
+                price: 30000,
+                description: "ĐỔI AVT LIÊN QUÂN"
+            },
+            {
+                id: 46,
+                title: "Shadowrocket",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRyJ5YbdBdwASA_C6D1Hmt-nLnkDh63j3MORsWXjeywQ&s",
+                artStyle: "shadowrocket",
+                price: 25000,
+                description: "Ứng dụng quản lý proxy & mạng chuyên dụng bản quyền chính chủ trên App Store, hỗ trợ đầy đủ giao thức."
+            },
+            {
+                id: 47,
+                title: "Minecraft",
+                section: "recent",
+                isHot: false,
+                isPre: false,
+                customImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4oVG5GDBAqKYFoE82VPwn27BWd7cMNTMO9jBRr3Es6w&s=10",
+                artStyle: "minecraft",
+                price: 20000,
+                description: "Minecraft Bedrock Edition bản quyền chính chủ trên App Store, đăng nhập Xbox Live chơi online cùng bạn bè."
+            }
+        ];
+
+        // --- TẢI & KIỂM TRA DỮ LIỆU AN TOÀN TỪ LOCALSTORAGE ---
+        function loadInitialProducts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+                    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                }
+                const parsed = JSON.parse(raw);
+                const isValid = Array.isArray(parsed) && parsed.length > 0 && parsed.every(
+                    item => item && typeof item.title === "string" && typeof item.price === "number" && !Number.isNaN(item.price)
+                );
+                if (isValid) {
+                    return parsed;
+                }
+            } catch (e) {
+                console.warn("Dữ liệu lưu trữ không hợp lệ, đang khôi phục mặc định...");
+            }
+            const fallback = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+            } catch (e) {}
+            return fallback;
+        }
+
+        let state = {
+            products: loadInitialProducts(),
+            selectedCategory: "Tất cả",
+            searchQuery: ""
+        };
+
+        // --- RENDER THUMBNAIL ARTWORK SẮC NÉT GIỐNG ẢNH MẪU ---
+        function renderProductThumbnail(item) {
+            if (item.customImage && item.customImage.trim() !== "") {
+                return `<img src="${item.customImage}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x260/F3F4F6/111827?text=ID+App+Store'">`;
+            }
+
+            switch (item.artStyle) {
+                case 'anki':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 flex items-center justify-between px-3 py-2 relative overflow-hidden">
+                            <div class="flex flex-col items-center justify-center w-3/5 z-10">
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-b from-slate-700 to-slate-900 shadow-md flex items-center justify-center border border-slate-600">
+                                    <i class="fa-solid fa-star text-2xl sm:text-3xl text-sky-400 drop-shadow"></i>
+                                </div>
+                                <span class="text-[9px] sm:text-[10px] font-extrabold text-gray-800 mt-1.5 tracking-tight text-center leading-none">AnkiMobile Flashcards</span>
+                            </div>
+                            <div class="w-2/5 h-[90%] bg-white rounded-lg shadow border border-gray-200 p-1.5 flex flex-col justify-between rotate-3">
+                                <div class="h-1.5 w-8 bg-blue-500 rounded"></div>
+                                <div class="flex-1 my-1 bg-sky-50 rounded flex items-center justify-center text-sky-600 text-xs">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div class="h-1.5 w-full bg-gray-200 rounded"></div>
+                            </div>
+                        </div>
+                    `;
+                case 'garena':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-gray-100 via-red-50 to-gray-200 flex items-center justify-center gap-2.5 px-3 relative overflow-hidden">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-neutral-900 shadow-md flex items-center justify-center border border-neutral-700 z-10">
+                                <i class="fa-solid fa-fire-flame-curved text-2xl sm:text-3xl text-red-500"></i>
+                            </div>
+                            <div class="w-16 h-[88%] bg-gradient-to-b from-red-700 to-neutral-900 rounded-lg shadow-md border border-white/40 p-1.5 flex flex-col justify-between -rotate-6">
+                                <span class="text-[7px] text-white/80 font-bold uppercase">App Store</span>
+                                <div class="text-[9px] text-white font-extrabold leading-tight">Garena</div>
+                                <span class="px-1.5 py-0.5 bg-blue-500 text-white rounded-full text-[7px] font-bold text-center">Tải về</span>
+                            </div>
+                        </div>
+                    `;
+                case 'inside':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-b from-neutral-800 via-neutral-900 to-black flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,255,255,0.14),transparent_60%)]"></div>
+                            <span class="font-extrabold tracking-[0.22em] text-red-600 text-lg sm:text-xl drop-shadow">INSIDE</span>
+                        </div>
+                    `;
+                case 'gtavc':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-tr from-cyan-400 via-teal-300 to-pink-400 flex items-center justify-between px-3 relative overflow-hidden">
+                            <div class="z-10 leading-none">
+                                <div class="font-black text-white text-xs sm:text-sm drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">grand<br>theft<br>auto</div>
+                                <div class="font-extrabold italic text-pink-600 text-[11px] sm:text-xs bg-white/85 px-1.5 py-0.5 rounded mt-1 shadow-sm">Vice City</div>
+                            </div>
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-pink-500/25 border border-white/50 flex items-center justify-center text-white text-2xl">
+                                <i class="fa-solid fa-martini-glass-citrus drop-shadow"></i>
+                            </div>
+                        </div>
+                    `;
+                case 'gtasa':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-amber-500 via-orange-600 to-stone-900 flex items-center justify-between px-3 relative overflow-hidden">
+                            <div class="z-10 leading-none">
+                                <div class="font-black text-white text-xs sm:text-sm drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">grand<br>theft<br>auto</div>
+                                <div class="font-extrabold text-amber-200 text-[10px] sm:text-xs mt-1 drop-shadow">San Andreas</div>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-black/30 border border-amber-300/40 flex items-center justify-center text-amber-300 text-xl">
+                                <i class="fa-solid fa-car-side"></i>
+                            </div>
+                        </div>
+                    `;
+                case 'poppy':
+                    return `
+                        <div class="w-full h-full bg-white flex items-center justify-center p-2">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-b from-red-950 via-neutral-900 to-black shadow-md border border-red-900/40 flex flex-col items-center justify-center relative">
+                                <i class="fa-solid fa-robot text-3xl sm:text-4xl text-red-400"></i>
+                                <span class="text-[8px] font-bold text-red-200 mt-1 tracking-wider uppercase">Playtime</span>
+                            </div>
+                        </div>
+                    `;
+                case 'minecraft':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-b from-sky-400 via-emerald-500 to-amber-800 flex flex-col items-center justify-center relative">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600 border-2 border-emerald-300 shadow flex items-center justify-center text-white text-2xl">
+                                <i class="fa-solid fa-cubes"></i>
+                            </div>
+                            <span class="mt-1.5 px-2 py-0.5 rounded bg-black/45 text-white text-[10px] font-extrabold tracking-wider">MINECRAFT</span>
+                        </div>
+                    `;
+                case 'shadowrocket':
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-indigo-900 via-blue-800 to-sky-600 flex flex-col items-center justify-center relative">
+                            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/30 shadow flex items-center justify-center text-white text-2xl">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <span class="mt-1.5 px-2 py-0.5 rounded bg-black/35 text-white text-[10px] font-extrabold tracking-wide">Shadowrocket</span>
+                        </div>
+                    `;
+                default:
+                    return `
+                        <div class="w-full h-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 flex flex-col items-center justify-center p-2">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white shadow flex items-center justify-center text-xl">
+                                <i class="fa-brands fa-apple"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-gray-700 mt-1.5">App Store ID</span>
+                        </div>
+                    `;
+            }
+        }
+
+        // --- FORMAT GIÁ TIỀN CỐ ĐỊNH VNĐ ---
+        function formatMoney(vnd) {
+            return Number(vnd || 0).toLocaleString("vi-VN") + "đ";
+        }
+
+        // --- RENDER THẺ SẢN PHẨM CHUẨN ẢNH MẪU ---
+        function createProductCardHTML(item) {
+            const basePrice = Number(item.price || 0);
+            return `
+                <article onclick="openDetailModal(${item.id})" class="store-card p-2.5 sm:p-3 flex flex-col justify-between cursor-pointer select-none">
+                    <div>
+                        <!-- Thumbnail tỷ lệ 16:10 bo góc + nhãn HOT góc trên phải -->
+                        <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 border border-gray-100">
+                            ${renderProductThumbnail(item)}
+                            ${item.isHot ? `
+                                <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-md bg-ios-hot text-white text-[10px] sm:text-[11px] font-extrabold tracking-wide shadow-sm uppercase">
+                                    HOT
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Tên Game / Ứng dụng (giới hạn 2 dòng gọn gàng như ảnh mẫu) -->
+                        <h3 class="mt-2.5 text-[13.5px] sm:text-[15px] font-semibold text-gray-900 leading-[1.35] line-clamp-2 min-h-[2.7em]">
+                            ${item.title}
+                        </h3>
+                    </div>
+
+                    <!-- Hàng chân thẻ: Trái = [Pre] + Giá đậm | Phải = Nút [↗ Xem] -->
+                    <div class="mt-3 pt-1 flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            ${item.isPre ? `
+                                <span class="w-6 h-6 rounded-full bg-amber-400 text-white text-[10px] font-extrabold flex items-center justify-center shrink-0 shadow-xs">
+                                    Pre
+                                </span>
+                            ` : ''}
+                            <span class="text-[14px] sm:text-[15px] font-bold text-gray-900 truncate">
+                                ${formatMoney(basePrice)}
+                            </span>
+                        </div>
+
+                        <button 
+                            type="button"
+                            onclick="event.stopPropagation(); openDetailModal(${item.id})"
+                            class="btn-view-pill px-2.5 py-1 text-[12px] font-medium flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                            <span class="text-gray-500 text-[11px]">↗</span>
+                            <span>Xem</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // --- RENDER DANH MỤC & CÁC SECTION ---
+        function renderCategoryTabs() {
+            const container = document.getElementById("categoryTabs");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                            active 
+                            ? 'bg-gray-900 text-white shadow-xs' 
+                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200/70'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderAll();
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            state.searchQuery = "";
+            renderAll();
+        }
+
+        function resetAllFilters() {
+            state.selectedCategory = "Tất cả";
+            clearSearch();
+        }
+
+        function renderAll() {
+            renderCategoryTabs();
+
+            const defaultHome = document.getElementById("defaultHomeSections");
+            const filteredSection = document.getElementById("filteredSection");
+            const isDefaultView = state.selectedCategory === "Tất cả" && state.searchQuery === "";
+
+            if (isDefaultView) {
+                defaultHome.classList.remove("hidden");
+                filteredSection.classList.add("hidden");
+
+                const hotItems = state.products.filter(p => p.section === "hot");
+                const recentItems = state.products.filter(p => p.section !== "hot");
+
+                const hotGridEl = document.getElementById("hotGrid");
+                const recentGridEl = document.getElementById("recentGrid");
+                if (hotGridEl) hotGridEl.innerHTML = hotItems.map(createProductCardHTML).join("");
+                if (recentGridEl) recentGridEl.innerHTML = recentItems.map(createProductCardHTML).join("");
+            } else {
+                defaultHome.classList.add("hidden");
+                filteredSection.classList.remove("hidden");
+
+                const q = state.searchQuery.toLowerCase();
+                const filtered = state.products.filter(p => {
+                    const matchSearch = !q || p.title.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q));
+                    let matchCat = true;
+                    if (state.selectedCategory === "Nổi bật HOT") matchCat = Boolean(p.isHot);
+                    else if (state.selectedCategory === "Mới cập nhật") matchCat = p.section === "recent";
+                    else if (state.selectedCategory === "Ứng dụng Pre") matchCat = Boolean(p.isPre);
+                    return matchSearch && matchCat;
+                });
+
+                document.getElementById("filteredSectionTitle").textContent = 
+                    state.searchQuery ? `Kết quả cho "${state.searchQuery}" (${filtered.length})` : `${state.selectedCategory} (${filtered.length})`;
+
+                const grid = document.getElementById("filteredGrid");
+                const empty = document.getElementById("emptyState");
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = "";
+                    empty.classList.remove("hidden");
+                } else {
+                    empty.classList.add("hidden");
+                    grid.innerHTML = filtered.map(createProductCardHTML).join("");
+                }
+            }
+        }
+
+        // --- MODAL CHI TIẾT SẢN PHẨM (GỌN GÀNG, KHÔNG CHỌN GÓI NGÀY / CHUYỂN KHOẢN) ---
+        let activeProductId = null;
+
+        function openDetailModal(productId) {
+            activeProductId = productId;
+            renderDetailModal();
+            const modal = document.getElementById("detailModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById("detailModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderDetailModal() {
+            const item = state.products.find(p => p.id === activeProductId);
+            if (!item) return;
+
+            const itemPrice = Number(item.price || 0);
+            const orderText = `Chào shop, mình muốn thuê ID:\n- Tên: ${item.title}`;
+            const badgeLabel = item.section === "hot" ? "Nổi bật" : "Mới cập nhật";
+
+            document.getElementById("detailModalBody").innerHTML = `
+                <!-- Thông tin đầu thẻ -->
+                <div class="flex gap-3.5 items-start">
+                    <div class="w-24 sm:w-28 aspect-[16/11] rounded-xl overflow-hidden border border-gray-200 shrink-0 relative">
+                        ${renderProductThumbnail(item)}
+                        ${item.isHot ? `<span class="absolute top-1 right-1 px-1.5 py-0.2 bg-ios-hot text-white text-[9px] font-bold rounded">HOT</span>` : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            ${item.isPre ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-extrabold">Pre</span>` : ''}
+                            <span class="text-[11px] font-medium text-ios-blue bg-blue-50 px-2 py-0.5 rounded-md">${badgeLabel}</span>
+                        </div>
+                        <h3 class="font-bold text-base text-gray-900 leading-snug">${item.title}</h3>
+                        <div class="mt-2 inline-flex items-baseline gap-1.5 bg-blue-50/80 border border-blue-100 px-2.5 py-1 rounded-lg">
+                            <span class="text-xs text-gray-600 font-medium">Giá thuê:</span>
+                            <span class="text-base font-extrabold text-ios-blue">${formatMoney(itemPrice)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mô tả chi tiết -->
+                <div class="bg-gray-50 border border-gray-200/80 rounded-xl p-3.5 text-xs text-gray-700 leading-relaxed">
+                    ${item.description || "Tài khoản bản quyền chính chủ App Store, hỗ trợ bảo hành suốt thời gian thuê."}
+                </div>
+
+                <!-- Cảnh báo an toàn App Store -->
+                <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-[11px] text-red-700 leading-relaxed">
+                    <strong>Lưu ý quan trọng:</strong> Chỉ đăng nhập ID vào <strong>App Store</strong> mục <em>Đã mua</em>. Tuyệt đối <strong>không</strong> đăng nhập vào iCloud (Cài đặt).
+                </div>
+
+                <!-- Nút Gửi đơn -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button 
+                        id="btnOrderZalo"
+                        type="button"
+                        class="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                    >
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Thuê qua Zalo</span>
+                    </button>
+                    <button 
+                        id="btnOrderMessenger"
+                        type="button"
+                        class="py-3 px-4 rounded-xl bg-ios-messenger hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                    >
+                        <i class="fa-brands fa-facebook-messenger"></i>
+                        <span>Messenger</span>
+                    </button>
+                </div>
+            `;
+
+            document.getElementById("btnOrderZalo").onclick = () => copyAndOpenChat(SHOP_INFO.zaloLink, orderText);
+            document.getElementById("btnOrderMessenger").onclick = () => copyAndOpenChat(SHOP_INFO.messengerLink, orderText);
+        }
+
+        function copyAndOpenChat(url, orderText) {
+            copyString(orderText, "Đã copy tin nhắn thuê! Đang mở chat...");
+            setTimeout(() => {
+                window.open(url, "_blank");
+            }, 500);
+        }
+
+        // --- MODAL LIÊN HỆ NỔI ---
+        function openContactSheet() {
+            document.getElementById("linkZalo").href = SHOP_INFO.zaloLink;
+            document.getElementById("linkMessenger").href = SHOP_INFO.messengerLink;
+            document.getElementById("linkTelegram").href = SHOP_INFO.telegramLink;
+            const modal = document.getElementById("contactModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeContactSheet() {
+            const modal = document.getElementById("contactModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // --- QUẢN LÝ BẢNG GIÁ (ADMIN) ---
+        function openAdminModal() {
+            renderAdminList();
+            const modal = document.getElementById("adminModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function saveProductsStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.products));
+            renderAll();
+            renderAdminList();
+        }
+
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById("editProductId").value;
+            const title = document.getElementById("inputTitle").value.trim();
+            const section = document.getElementById("inputSection").value;
+            const customImage = document.getElementById("inputImage").value.trim();
+            const price = parseInt(document.getElementById("inputPrice").value, 10) || 25000;
+            const descriptionInput = document.getElementById("inputDescription").value.trim();
+            const isHot = document.getElementById("inputIsHot").checked;
+            const isPre = document.getElementById("inputIsPre").checked;
+
+            const description = descriptionInput || `Tài khoản bản quyền ${title}. Đăng nhập App Store tải trực tiếp, hỗ trợ bảo hành suốt thời gian thuê.`;
+
+            if (editId) {
+                const idx = state.products.findIndex(p => p.id == editId);
+                if (idx !== -1) {
+                    state.products[idx] = {
+                        ...state.products[idx],
+                        title, section, customImage, isHot, isPre, price, description
+                    };
+                    showToast("Đã cập nhật sản phẩm!");
+                }
+            } else {
+                state.products.unshift({
+                    id: Date.now(),
+                    title,
+                    section,
+                    isHot,
+                    isPre,
+                    customImage,
+                    artStyle: "default",
+                    price,
+                    description
+                });
+                showToast("Đã thêm mới vào menu!");
+            }
+
+            resetAdminForm();
+            saveProductsStorage();
+        }
+
+        function editProductItem(id) {
+            const item = state.products.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById("editProductId").value = item.id;
+            document.getElementById("inputTitle").value = item.title;
+            document.getElementById("inputSection").value = item.section;
+            document.getElementById("inputImage").value = item.customImage || "";
+            document.getElementById("inputPrice").value = Number(item.price || 25000);
+            document.getElementById("inputDescription").value = item.description || "";
+            document.getElementById("inputIsHot").checked = Boolean(item.isHot);
+            document.getElementById("inputIsPre").checked = Boolean(item.isPre);
+
+            document.getElementById("adminFormHeading").textContent = `Đang sửa: ${item.title}`;
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+        }
+
+        function resetAdminForm() {
+            document.getElementById("adminForm").reset();
+            document.getElementById("editProductId").value = "";
+            document.getElementById("adminFormHeading").textContent = "+ Thêm Game / Ứng Dụng Mới";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+        }
+
+        function deleteProductItem(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            saveProductsStorage();
+            showToast("Đã xóa khỏi menu");
+        }
+
+        function resetToDefaultData() {
+            state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            saveProductsStorage();
+            showToast("Đã khôi phục dữ liệu mẫu");
+        }
+
+        function renderAdminList() {
+            document.getElementById("adminTotalCount").textContent = state.products.length;
+            const list = document.getElementById("adminProductList");
+            list.innerHTML = state.products.map(p => {
+                const displayPrice = Number(p.price || 0);
+                return `
+                <div class="flex items-center justify-between gap-2 bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl text-xs">
+                    <div class="min-w-0 flex-1">
+                        <div class="font-semibold text-gray-900 truncate flex items-center gap-1.5">
+                            <span>${p.title}</span>
+                            ${p.isHot ? `<span class="px-1.5 py-0.2 bg-red-500 text-white text-[9px] font-bold rounded">HOT</span>` : ''}
+                            ${p.isPre ? `<span class="px-1.5 py-0.2 bg-amber-400 text-white text-[9px] font-bold rounded-full">Pre</span>` : ''}
+                        </div>
+                        <div class="text-[11px] text-gray-500">
+                            Giá thuê: <strong>${displayPrice.toLocaleString("vi-VN")}đ</strong> • Mục: ${p.section === 'hot' ? 'Nổi bật' : 'Mới cập nhật'}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="editProductItem(${p.id})" class="px-2.5 py-1 rounded-lg bg-white border border-gray-300 hover:border-ios-blue text-gray-700 font-semibold cursor-pointer">
+                            Sửa
+                        </button>
+                        <button onclick="deleteProductItem(${p.id})" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold cursor-pointer">
+                            Xóa
+                        </button>
+                    </div>
+                </div>
+            `}).join("");
+        }
+
+        // --- TIỆN ÍCH COPY & TOAST ---
+        function copyString(text, message) {
+            const el = document.createElement("textarea");
+            el.value = text;
+            el.style.position = "fixed";
+            el.style.opacity = "0";
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand("copy");
+                showToast(message || "Đã sao chép!");
+            } catch (e) {
+                showToast("Không thể sao chép");
+            }
+            document.body.removeChild(el);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastText").textContent = msg;
+            toast.classList.remove("translate-y-10", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-10", "opacity-0");
+            }, 2200);
+        }
+
+        // --- KHỞI CHẠY ---
+        window.onload = function () {
+            renderAll();
+            const searchInput = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            searchInput.addEventListener("input", (e) => {
+                state.searchQuery = e.target.value.trim();
+                clearBtn.classList.toggle("hidden", state.searchQuery === "");
+                renderAll();
+            });
+        };
+    </script>
+</body>
+</html>
